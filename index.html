@@ -140,10 +140,259 @@ body{background:#fafbf9;color:#233b35}header{height:56px;background:#fff;color:#
   .book-leaf { min-height: 112px; }
 }
 
+
+.shelf-screen { padding: clamp(12px, 3vw, 28px) 0 32px; }
+.shelf-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 23px;
+}
+.shelf-heading h1 { font-size: clamp(31px, 5vw, 48px); }
+.shelf-heading .hint { margin-top: 5px; }
+.shelf-heading .rightBtns { gap: 6px; }
+.shelf-case {
+  border: 1px solid #b8b8b8;
+  border-inline-width: 7px;
+  border-radius: 7px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 105px), 1fr));
+  background: #e9e9e9;
+  box-shadow: 0 12px 36px -29px #0009;
+}
+.shelf-slot {
+  display: grid;
+  grid-template-rows: 220px 16px minmax(54px, auto);
+  width: 100%;
+  align-items: end;
+  padding: 0;
+  position: relative;
+  border: 0;
+  background:
+    linear-gradient(180deg, #0002 0, transparent 40px, transparent 183px, #0002 218px, #727272 219px),
+    repeating-linear-gradient(176deg, #0000 0 12px, #00000008 14px, #0000 18px 24px);
+  color: #222;
+}
+.shelf-slot:focus-visible { outline-offset: -3px; z-index: 1; }
+.shelf-slot::before {
+  content: "";
+  position: absolute;
+  inset: 220px 0 auto;
+  height: 16px;
+  background: linear-gradient(180deg, #aaa, #bdbdbd 3px, #969696 15px);
+  box-shadow: 0 2px 4px #0004;
+  pointer-events: none;
+}
+.shelf-spine {
+  justify-self: center;
+  width: min(var(--spine-width), 80%);
+  height: var(--book-height);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  margin: 0;
+  padding: 16px 7px 15px;
+  background:
+    linear-gradient(90deg, #0005, #fff2 14%, transparent 23% 83%, #0005),
+    repeating-linear-gradient(45deg, #0002 0 1px, transparent 2px 5px),
+    var(--spine-color);
+  color: #fff;
+  border: 1px solid #ffffff38;
+  border-radius: 6px 6px 3px 3px;
+  box-shadow: 7px 2px 10px #0005, inset 2px 0 #ffffff2f, inset -2px 0 #0003;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+.shelf-slot:is(:hover,:focus-visible) .shelf-spine { transform: translateY(-5px); box-shadow: 8px 7px 14px #0005; }
+.shelf-slot.taking .shelf-spine { opacity: 0; }
+.shelf-spine-title {
+  writing-mode: vertical-rl;
+  font-weight: 650;
+  font-size: 15px;
+  letter-spacing: .025em;
+  text-shadow: 0 1px #0007;
+  min-height: 0;
+  overflow: hidden;
+  max-height: calc(100% - 20px);
+}
+.shelf-spine::after { content: ""; display: block; width: 80%; height: 5px; border-block: 1px solid #fff6; }
+.shelf-label {
+  position: relative;
+  grid-row: 3;
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 7px 6px 10px;
+  box-sizing: border-box;
+  background: #fcfcfc;
+}
+.shelf-label b {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 1.25;
+}
+.shelf-label small { display: block; color: #575757; font-size: 12px; }
+.shelf-label .book-percent { color: #185e9f; font-weight: 650; }
+.shelf-return { margin-bottom: 9px; }
+.shelf-return:focus-visible { outline-offset: 2px; }
+.reader-heading:focus { outline: none; }
+.reader-arriving { opacity: 0; }
+.shelf-flight {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: auto;
+  perspective: 1150px;
+  perspective-origin: 50% 42%;
+}
+.flight-scrim { position: absolute; inset: 0; background: #fafafa; opacity: 0; }
+.flight-position, .flight-angle, .flight-cover, .flight-sheet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--width);
+  height: var(--height);
+  transform-origin: left center;
+  transform-style: preserve-3d;
+}
+.flight-angle { transform-origin: left center; }
+.flight-front, .flight-back, .flight-right, .flight-sheet-back,
+.flight-spine, .flight-foot, .flight-fore-edge, .flight-board {
+  position: absolute;
+  box-sizing: border-box;
+  backface-visibility: hidden;
+}
+.flight-front, .flight-back, .flight-right, .flight-sheet-back, .flight-board {
+  inset: 0;
+  border-radius: 4px 7px 7px 4px;
+}
+.flight-front {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+  padding: 13% 10%;
+  color: #fff;
+  font-size: clamp(15px, 2.5vw, 24px);
+  text-shadow: 0 1px #0007;
+  border: 1px solid #ffffff4d;
+  background: linear-gradient(90deg,#0007,#fff2 9%,transparent 21%), var(--spine-color);
+  transform: translateZ(2px);
+}
+.flight-front strong {
+  border-block: 1px solid #fff7;
+  max-height: 100%;
+  max-width: 100%;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  padding-block: 10px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  line-height: 1.18;
+}
+.flight-back {
+  background: #f3f3f3;
+  box-shadow: 0 3px 0 #333, 0 5px 0 #666;
+  transform: rotateY(180deg) translateZ(2px);
+}
+.flight-board { background: var(--spine-color); transform: translateZ(calc(-1 * var(--depth) - 3px)); }
+.flight-spine {
+  left: 0;
+  top: 0;
+  width: var(--depth);
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(90deg, #0005, #fff2 20%, transparent 75%, #0004), var(--spine-color);
+  transform: translateX(-50%) translateZ(calc(-1 * var(--depth) / 2)) rotateY(-90deg);
+  box-shadow: inset 0 1px #fff5, inset 0 -1px #fff5;
+}
+.flight-spine b { max-height: 82%; writing-mode: vertical-rl; overflow: hidden; font-size: clamp(12px, 1.9vw, 20px); }
+.flight-foot, .flight-fore-edge {
+  background: repeating-linear-gradient(0deg,#d1d1d1 0 1px,#f8f8f8 2px 4px);
+}
+.flight-foot {
+  bottom: 0;
+  left: 1px;
+  width: calc(100% - 2px);
+  height: var(--depth);
+  transform-origin: bottom;
+  transform: translateZ(calc(-1 * var(--depth))) rotateX(-90deg);
+}
+.flight-fore-edge {
+  width: var(--depth);
+  height: 100%;
+  right: 0;
+  background: repeating-linear-gradient(90deg,#d8d8d8 0 1px,#fafafa 2px 4px);
+  transform-origin: right;
+  transform: translateZ(calc(-1 * var(--depth))) rotateY(90deg);
+}
+.flight-right, .flight-sheet-back {
+  background: #f4f4f4;
+  transform: translateZ(-1px);
+}
+.flight-sheet-back { transform: rotateY(180deg); }
+.flight-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #f5f5f5;
+  border-radius: inherit;
+  backface-visibility: hidden;
+}
+.flight-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 16px clamp(10px, 2.8vw, 25px);
+  gap: 9px;
+  background:
+    linear-gradient(90deg, #0002, transparent 15%, #fff2 74%, transparent),
+    var(--leaf-paper, #f5f5f5);
+  color: var(--leaf-ink, #222);
+  box-shadow: inset 0 0 0 1px #0002, 0 3px 0 #c9c9c9;
+}
+.flight-sheet-back.flight-text {
+  background: linear-gradient(270deg, #0002, transparent 15%), var(--leaf-paper, #f5f5f5);
+}
+@media(max-width: 500px) {
+  .shelf-case { grid-template-columns: repeat(auto-fill, minmax(min(100%, 79px), 1fr)); border-inline-width: 4px; }
+  .shelf-slot { grid-template-rows: 200px 16px minmax(53px, auto); background-position: 0 -20px; }
+  .shelf-slot::before { top: 200px; }
+  .shelf-spine { height: calc(var(--book-height) - 20px); }
+}
+@media(prefers-reduced-motion: reduce) { .shelf-spine { transition: none; } }
+
 </style>
 <header><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Folio<small>参考書の進捗</small></div></header><div class="layout"><main class="workspace">
-<nav class="appnav" id="nav" aria-label="画面切替"><button data-tab="home">ホーム</button><button data-tab="detail">内訳</button><button data-tab="record">記録</button><button data-tab="settings">設定</button></nav>
-<div class="bookline"><label>参考書 <select id="pick" aria-label="表示する参考書"></select></label><div id="modes" class="metric" aria-label="進捗の単位"></div></div><h1 id="title"></h1><p class="hint" id="sample"></p><div id="panel"></div></main></div><dialog id="modal"></dialog><div id="toast" class="toast" role="status"></div><script>
+<section class="shelf-screen" id="shelfScreen" aria-labelledby="shelfTitle">
+  <div class="shelf-heading"><div><h1 id="shelfTitle">本棚</h1><p class="hint" id="shelfHint"></p></div>
+    <div class="rightBtns"><button id="shelfBackup" class="btn">データ管理</button><button id="shelfAdd" class="mainbtn">＋ 参考書を追加</button></div>
+  </div>
+  <div id="shelfBooks" class="shelf-case" aria-label="参考書一覧"></div>
+</section>
+<section id="readerScreen" hidden>
+  <button id="backToShelf" class="btn shelf-return">‹ 本棚に戻る</button>
+  <nav class="appnav" id="nav" aria-label="画面切替"><button data-tab="home">ホーム</button><button data-tab="detail">内訳</button><button data-tab="record">記録</button><button data-tab="settings">設定</button></nav>
+  <div class="bookline"><div><h1 id="title" class="reader-heading" tabindex="-1"></h1><p class="hint" id="sample"></p></div><div id="modes" class="metric" aria-label="進捗の単位"></div></div>
+  <div id="panel"></div>
+</section>
+</main></div><div class="shelf-flight" id="shelfFlight" hidden aria-hidden="true"></div><dialog id="modal"></dialog><div id="toast" class="toast" role="status"></div><script>
 'use strict';
 const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tones=['#f1f1f1','#b7d9ff','#589de3','#165b9e'], labels=['未着手','1回','2回','3回以上'];
@@ -162,7 +411,7 @@ function tip(t){$('toast').textContent=t;clearTimeout(tip.timer);tip.timer=setTi
 function save(){try{if(readProblem)throw Error();localStorage.setItem(key,JSON.stringify(state));return true}catch{tip('端末に保存できません。データ管理からバックアップを書き出してください。');return false}}
 const modal=$('modal');function form(title,body,saveLabel='保存',handler){modal.innerHTML='<form><h2>'+esc(title)+'</h2>'+body+'<p class="error" role="alert"></p><div class="modalfoot"><button type="button" class="btn" data-cancel>閉じる</button>'+(handler?'<button class="mainbtn" type="submit">'+esc(saveLabel)+'</button>':'')+'</div></form>';if(!modal.open)modal.showModal();modal.querySelector('[data-cancel]').onclick=()=>modal.close();modal.querySelector('form').onsubmit=async e=>{e.preventDefault();if(!handler)return;const f=e.currentTarget,button=f.querySelector('[type=submit]');button.disabled=true;try{await handler(new FormData(f));modal.close()}catch(err){f.querySelector('.error').textContent=err.message}finally{button.disabled=false}}}
 const field=(name,title,type,val='',attrs='')=>'<label class="field">'+title+'<input name="'+name+'" type="'+type+'" value="'+esc(val)+'" '+attrs+'></label>';
-function manageData(){form('データ管理','<p class="hint">本棚と記録はこのブラウザに保存されます。別の端末にはバックアップを移して読み込めます。</p><p class="paper"><button type="button" class="btn" id="export">バックアップを書き出す</button></p><label class="field">バックアップを読み込む<input id="importFile" type="file" accept=".json,application/json"></label>');$('export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='Folio-'+day()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};$('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>12e6)throw Error();const s=JSON.parse(await file.text());if(!valid(s))throw Error();form('本棚を復元','<p>現在の本棚を、選んだファイルの'+s.books.length+'冊（見本を含む）で置き換えます。</p>','復元する',()=>{try{localStorage.setItem(key,JSON.stringify(s))}catch{throw Error('端末の保存領域に書き込めません。現在の本棚を保持しました。')}readProblem=false;state=s;tab='home';position=0;render();tip('本棚を復元しました。')})}catch{modal.querySelector('.error').textContent='有効なFolioのバックアップを選んでください。'}}};
+function manageData(){form('データ管理','<p class="hint">本棚と記録はこのブラウザに保存されます。別の端末にはバックアップを移して読み込めます。</p><p class="paper"><button type="button" class="btn" id="export">バックアップを書き出す</button></p><label class="field">バックアップを読み込む<input id="importFile" type="file" accept=".json,application/json"></label>');$('export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='Folio-'+day()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};$('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>12e6)throw Error();const s=JSON.parse(await file.text());if(!valid(s))throw Error();form('本棚を復元','<p>現在の本棚を、選んだファイルの'+s.books.length+'冊（見本を含む）で置き換えます。</p>','復元する',()=>{try{localStorage.setItem(key,JSON.stringify(s))}catch{throw Error('端末の保存領域に書き込めません。現在の本棚を保持しました。')}readProblem=false;state=s;tab='home';position=0;showShelf();tip('本棚を復元しました。')})}catch{modal.querySelector('.error').textContent='有効なFolioのバックアップを選んでください。'}}};
 
 const modes={pages:'ページ',chapters:'単元',problems:'問題'}, counters={pages:'ページ',chapters:'単元',problems:'問'};
 let tab='home',position=0,round=1,book,mode,total,logs,names,counts;
@@ -284,7 +533,10 @@ function recordPanel(){
 }
 function settings(){return '<section class="card"><h2>参考書の設定</h2><p class="hint">単位ごとに、総数と学習記録を個別に保存します。</p><div class="rightBtns controls">'+button('editBook','書名と総数を編集')+button('newBook','＋ 参考書を追加')+'</div></section><section class="card"><h2>バックアップ</h2><p class="hint">この端末の本棚を書き出すか、以前のバックアップを復元できます。</p><div class="controls">'+button('backup','データ管理')+'</div></section>'}
 function render(){
- current();$('pick').innerHTML=state.books.map(b=>'<option value="'+esc(b.id)+'" '+(b===book?'selected':'')+'>'+esc(b.title)+'</option>').join('');$('title').textContent=book.title;$('sample').textContent=book.sample?'見本の参考書':'';
+ $('shelfScreen').hidden=reading;
+ $('readerScreen').hidden=!reading;
+ if(!reading){renderShelf();return}
+ current();$('title').textContent=book.title;$('sample').textContent=book.sample?'見本の参考書':'';
  $('nav').querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false'));
  $('modes').innerHTML=Object.entries(modes).map(([k,v])=>'<button data-mode="'+k+'" aria-pressed="'+(k===mode)+'">'+v+'</button>').join('');
  $('panel').innerHTML=tab==='home'?summary():tab==='detail'?detail():tab==='record'?recordPanel():settings();
@@ -306,9 +558,14 @@ function setup(k,creating=false){
  if(ns&&used&&old.names.slice(0,used).some((v,i)=>ns[i]!==v))throw Error('記録済みの単元までの名前と順番を維持してください。');
  const b=creating?{id:uid(),pages:1,pageSet:false,design:'classic',color:'#555555',photo:'',units:[],logs:[],page:1}:book;
  b.title=title;b.metric=k;if(k==='pages'){b.pages=n;b.pageSet=true}else{b.tracks||={};b.tracks[k]={total:n,logs:old?.logs||[],...(ns?{names:ns}:{})}}
- if(creating){state.books.push(b);state.selected=b.id;tab='home'}position=0;round=1;remember('設定を保存しました。')})
+ if(creating){
+    state.books.push(b);
+    state.selected=b.id;
+    reading=false;
+ }
+ position=0;round=1;remember('設定を保存しました。');
+ if(creating)requestAnimationFrame(()=>{const selected=Array.from($('shelfBooks').querySelectorAll('[data-book]')).find(el=>el.dataset.book===b.id);selected?.focus()})})
 }
-$('pick').onchange=e=>{state.selected=e.target.value;position=0;round=1;remember()};
 $('nav').onclick=e=>{if(e.target.dataset.tab)go(e.target.dataset.tab)};
 $('modes').onclick=e=>{const k=e.target.dataset.mode;if(!k||k===mode)return;if(!data(book,k)){setup(k);return}book.metric=k;position=0;round=1;remember()};
 $('panel').onclick=e=>{
@@ -319,7 +576,167 @@ $('panel').onclick=e=>{
  case 'next':position=Math.min(total,Math.floor((position-1)/50)*50+51);render();break;
  case 'fromHere':logForm(position);break;case 'addLog':{const idx=counts.indexOf(Math.min(...counts));logForm(idx+1);break}
  case 'undo':{const l=logs.at(-1);form('直前の記録を取り消す','<p>'+esc(l.d)+' · '+esc(rangeName(l.a,l.b))+'</p>','取り消す',()=>{logs.pop();remember('記録を取り消しました。')});break}
- case 'editBook':setup(mode);break;case 'newBook':form('記録する単位を選ぶ','<label class="field">この参考書の進捗を何で数えますか？<select name="mode"><option value="pages">ページ</option><option value="chapters">単元</option><option value="problems">問題数</option></select></label>','次へ',f=>{const k=f.get('mode');setTimeout(()=>setup(k,true),0)});break;case 'backup':manageData();break
+ case 'editBook':setup(mode);break;case 'newBook':addBookFlow();break;case 'backup':manageData();break
  }};
+
+let reading = false;
+let opening = false;
+
+function shelfThickness(bookItem) {
+  const size = bookItem.pageSet !== false ? bookItem.pages : data(bookItem, bookItem.metric).total;
+  return Math.max(0, Math.min(1, Math.sqrt(size / 850)));
+}
+function spineColor(bookItem) {
+  const palette = ['#292929', '#424242', '#353535', '#505050'];
+  const key = Array.from(bookItem.title).reduce((sum, letter) => sum + letter.codePointAt(0), 0);
+  return palette[key % palette.length];
+}
+function renderShelf() {
+  const hasOwnBooks = state.books.some(b => !b.sample);
+  $('shelfHint').textContent = hasOwnBooks ? '参考書を選ぶ' : '参考書を追加すると、ここに並びます。';
+  $('shelfBooks').innerHTML = state.books.map(b => {
+    const width = Math.round(39 + 29 * shelfThickness(b));
+    const height = Math.round(170 + 39 * shelfThickness(b));
+    const track = data(b, b.metric || 'pages');
+    const studied = calc(track.total, track.logs).filter(count => count > 0).length;
+    const label = b.sample ? '見本' : Math.floor(100 * studied / track.total) + '%';
+    return '<button class="shelf-slot" data-book="' + esc(b.id) + '" aria-label="' +
+      esc(b.title + 'を開く、' + label) + '" style="--spine-width:' + width + 'px;--book-height:' + height +
+      'px;--spine-color:' + spineColor(b) + '"><span class="shelf-spine" aria-hidden="true">' +
+      '<span class="shelf-spine-title">' + esc(b.title) + '</span></span><span class="shelf-label" aria-hidden="true">' +
+      '<b>' + esc(b.title) + '</b><small class="' + (studied && !b.sample ? 'book-percent' : '') + '">' +
+      label + '</small></span></button>';
+  }).join('');
+}
+function focusShelfBook() {
+  const button = Array.from($('shelfBooks').querySelectorAll('[data-book]')).find(el => el.dataset.book === state.selected);
+  (button || $('shelfAdd')).focus({preventScroll:true});
+}
+function showShelf(focus = false) {
+  reading = false;
+  render();
+  window.scrollTo(0, 0);
+  if (focus) focusShelfBook();
+}
+function selectBook(b) {
+  state.selected = b.id;
+  reading = true;
+  tab = 'home';
+  position = 0;
+  round = 1;
+  save();
+  render();
+  window.scrollTo(0, 0);
+}
+function makeFlight(layer, b, width, height, depth) {
+  layer.style.setProperty('--width', width + 'px');
+  layer.style.setProperty('--height', height + 'px');
+  layer.style.setProperty('--depth', depth + 'px');
+  layer.style.setProperty('--spine-color', spineColor(b));
+  layer.innerHTML = '<div class="flight-scrim"></div><div class="flight-position"><div class="flight-angle">' +
+    '<div class="flight-board"></div><div class="flight-spine"><b></b></div>' +
+    '<div class="flight-foot"></div><div class="flight-fore-edge"></div><div class="flight-right flight-text"></div>' +
+    '<div class="flight-sheet"><div class="flight-sheet-back flight-text"></div></div>' +
+    '<div class="flight-cover"><div class="flight-front"><strong></strong></div><div class="flight-back"></div></div>' +
+    '</div></div>';
+  layer.querySelector('.flight-front strong').textContent = b.title;
+  layer.querySelector('.flight-spine b').textContent = b.title;
+}
+function copyLeaf(target, leaf) {
+  target.replaceChildren(...Array.from(leaf.children, child => child.cloneNode(true)));
+  for (const property of ['--leaf-paper', '--leaf-ink']) {
+    target.style.setProperty(property, leaf.style.getPropertyValue(property));
+  }
+}
+async function takeBook(b, slot) {
+  if (opening) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !slot.animate) {
+    selectBook(b);
+    $('title').focus({preventScroll:true});
+    return;
+  }
+  opening = true;
+  const shelf = $('shelfScreen');
+  const reader = $('readerScreen');
+  const layer = $('shelfFlight');
+  const source = slot.querySelector('.shelf-spine').getBoundingClientRect();
+  const width = Math.min(210, Math.max(108, innerWidth * .32));
+  const height = Math.min(158, Math.max(112, innerWidth * .33));
+  const depth = Math.round(9 + 22 * shelfThickness(b));
+  const middleX = innerWidth * .5 - width * .49;
+  const middleY = innerHeight * .45 - height * .5;
+  const hingePath = (x, y, sx = 1, sy = sx) => 'translate3d(' + x + 'px,' + y + 'px,0) scale(' + sx + ',' + sy + ')';
+  const middle = hingePath(middleX, middleY);
+  const pulled = 'rotateX(17deg) rotateY(9deg) rotateZ(-3deg)';
+  const openingEase = 'cubic-bezier(.22,.68,.24,1)';
+  const animate = (element, frames, duration, options = {}) =>
+    element.animate(frames, {duration, fill:'forwards', easing:openingEase, ...options}).finished;
+  try {
+    makeFlight(layer, b, width, height, depth);
+    const scrim = layer.querySelector('.flight-scrim');
+    const positionLayer = layer.querySelector('.flight-position');
+    const angle = layer.querySelector('.flight-angle');
+    shelf.inert = true;
+    slot.classList.add('taking');
+    layer.hidden = false;
+    await Promise.all([
+      animate(positionLayer, [
+        {transform:hingePath(source.x + source.width * .58, source.y + (source.height - height) / 2, source.height / height)},
+        {transform:hingePath(source.x + source.width * .56, source.y + (source.height - height) / 2 - 16, source.height / height),offset:.24},
+        {transform:middle}
+      ], 370),
+      animate(angle, [{transform:'rotateY(84deg)'}, {transform:'rotateY(72deg)',offset:.24}, {transform:pulled}], 370),
+      animate(scrim, [{opacity:0}, {opacity:0,offset:.24}, {opacity:1}], 370)
+    ]);
+    reader.classList.add('reader-arriving');
+    reader.inert = true;
+    selectBook(b);
+    const leaf = $('bookRight');
+    const destination = leaf.getBoundingClientRect();
+    copyLeaf(layer.querySelector('.flight-sheet-back'), $('bookLeft'));
+    copyLeaf(layer.querySelector('.flight-right'), leaf);
+    const landing = hingePath(destination.left + 1, destination.top, destination.width / width, destination.height / height);
+    await Promise.all([
+      animate(positionLayer, [{transform:middle}, {transform:landing}], 510),
+      animate(angle, [{transform:pulled}, {transform:'rotateX(9deg) rotateY(0deg) rotateZ(0deg)'}], 510),
+      animate(layer.querySelector('.flight-cover'), [{transform:'rotateY(0deg)'}, {transform:'rotateY(-180deg)'}], 440),
+      animate(layer.querySelector('.flight-sheet'), [{transform:'rotateY(0deg)'}, {transform:'rotateY(-180deg)'}], 418, {delay:49}),
+      animate(reader, [{opacity:0}, {opacity:1}], 310, {delay:160}),
+      animate(scrim, [{opacity:1}, {opacity:0}], 305, {delay:175}),
+      animate(positionLayer, [{opacity:1}, {opacity:0}], 135, {delay:375})
+    ]);
+  } catch {
+    if (!reading) selectBook(b);
+  } finally {
+    reader.classList.remove('reader-arriving');
+    reader.getAnimations().forEach(animation => animation.cancel());
+    shelf.inert = false;
+    reader.inert = false;
+    layer.hidden = true;
+    layer.replaceChildren();
+    slot.classList.remove('taking');
+    opening = false;
+    $('title').focus({preventScroll:true});
+  }
+}
+function addBookFlow() {
+  form('記録する単位を選ぶ',
+    '<label class="field">進捗の単位<select name="mode"><option value="pages">ページ</option>' +
+    '<option value="chapters">単元</option><option value="problems">問題数</option></select></label>',
+    '次へ', f => {
+      const kind = f.get('mode');
+      setTimeout(() => setup(kind, true), 0);
+    });
+}
+$('shelfBooks').onclick = e => {
+  const slot = e.target.closest('[data-book]');
+  if (!slot) return;
+  const b = state.books.find(entry => entry.id === slot.dataset.book);
+  if (b) takeBook(b, slot);
+};
+$('shelfAdd').onclick = addBookFlow;
+$('shelfBackup').onclick = manageData;
+$('backToShelf').onclick = () => showShelf(true);
+
 render();if(readProblem)tip('保存データを読み込めません。元のデータを保持しています。');
 </script></html>
