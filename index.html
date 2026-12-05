@@ -160,32 +160,35 @@ body{background:#fafbf9;color:#233b35}header{height:56px;background:#fff;color:#
   overflow: hidden;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 105px), 1fr));
-  background: #e9e9e9;
-  box-shadow: 0 12px 36px -29px #0009;
+  --shelf-height: 220px;
+  --rail-height: 16px;
+  --title-height: 64px;
+  --row-height: calc(var(--shelf-height) + var(--rail-height) + var(--title-height));
+  grid-auto-rows: var(--row-height);
+  background:
+    repeating-linear-gradient(to bottom,
+      #0003 0, transparent 37px, transparent calc(var(--shelf-height) - 26px),
+      #0003 calc(var(--shelf-height) - 1px), #969696 var(--shelf-height),
+      #c9c9c9 calc(var(--shelf-height) + 3px),
+      #a3a3a3 calc(var(--shelf-height) + 15px),
+      #fcfcfc calc(var(--shelf-height) + var(--rail-height)),
+      #fcfcfc var(--row-height)),
+    repeating-linear-gradient(176deg, transparent 0 12px, #00000007 14px, transparent 17px 24px),
+    #ececec;
+  box-shadow: inset 4px 0 9px #00000016, inset -3px 0 6px #0001, 0 12px 36px -29px #0009;
 }
 .shelf-slot {
   display: grid;
-  grid-template-rows: 220px 16px minmax(54px, auto);
+  grid-template-rows: var(--shelf-height) var(--rail-height) var(--title-height);
   width: 100%;
   align-items: end;
   padding: 0;
   position: relative;
   border: 0;
-  background:
-    linear-gradient(180deg, #0002 0, transparent 40px, transparent 183px, #0002 218px, #727272 219px),
-    repeating-linear-gradient(176deg, #0000 0 12px, #00000008 14px, #0000 18px 24px);
+  background: transparent;
   color: #222;
 }
 .shelf-slot:focus-visible { outline-offset: -3px; z-index: 1; }
-.shelf-slot::before {
-  content: "";
-  position: absolute;
-  inset: 220px 0 auto;
-  height: 16px;
-  background: linear-gradient(180deg, #aaa, #bdbdbd 3px, #969696 15px);
-  box-shadow: 0 2px 4px #0004;
-  pointer-events: none;
-}
 .shelf-spine {
   justify-self: center;
   width: min(var(--spine-width), 80%);
@@ -232,7 +235,7 @@ body{background:#fafbf9;color:#233b35}header{height:56px;background:#fff;color:#
   gap: 3px;
   padding: 7px 6px 10px;
   box-sizing: border-box;
-  background: #fcfcfc;
+  background: transparent;
 }
 .shelf-label b {
   display: -webkit-box;
@@ -371,9 +374,7 @@ body{background:#fafbf9;color:#233b35}header{height:56px;background:#fff;color:#
   background: linear-gradient(270deg, #0002, transparent 15%), var(--leaf-paper, #f5f5f5);
 }
 @media(max-width: 500px) {
-  .shelf-case { grid-template-columns: repeat(auto-fill, minmax(min(100%, 79px), 1fr)); border-inline-width: 4px; }
-  .shelf-slot { grid-template-rows: 200px 16px minmax(53px, auto); background-position: 0 -20px; }
-  .shelf-slot::before { top: 200px; }
+  .shelf-case { grid-template-columns: repeat(auto-fill, minmax(min(100%, 79px), 1fr)); border-inline-width: 4px; --shelf-height: 200px; }
   .shelf-spine { height: calc(var(--book-height) - 20px); }
 }
 @media(prefers-reduced-motion: reduce) { .shelf-spine { transition: none; } }
@@ -594,7 +595,8 @@ function spineColor(bookItem) {
 function renderShelf() {
   const hasOwnBooks = state.books.some(b => !b.sample);
   $('shelfHint').textContent = hasOwnBooks ? '参考書を選ぶ' : '参考書を追加すると、ここに並びます。';
-  $('shelfBooks').innerHTML = state.books.map(b => {
+  const books = [...state.books.filter(b => !b.sample), ...state.books.filter(b => b.sample)];
+  $('shelfBooks').innerHTML = books.map(b => {
     const width = Math.round(39 + 29 * shelfThickness(b));
     const height = Math.round(170 + 39 * shelfThickness(b));
     const track = data(b, b.metric || 'pages');
